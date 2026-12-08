@@ -1,0 +1,67 @@
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { font-family: 'Pretendard', system-ui, sans-serif; }
+
+.gradient-text {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.12), transparent 40%);
+}
+
+.section-title { font-size: 1.875rem; font-weight: 800; }
+.section-title::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+}
+
+#contact .section-title::after { margin-inline: auto; }
+
+.card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid rgb(226 232 240);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dark .card { background: rgb(30 41 59 / 0.6); border-color: rgb(51 65 85); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(79, 70, 229, 0.15); }
+
+.thumb { height: 8rem; border-radius: 0.75rem; }
+
+.badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+}
+.project .badge { margin-top: 0; }
+
+.nav-link { color: rgb(71 85 105); transition: color 0.2s; }
+.dark .nav-link { color: rgb(148 163 184); }
+.nav-link:hover, .nav-link.active { color: #2563eb; }
+.dark .nav-link:hover, .dark .nav-link.active { color: #a78bfa; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+#mobile-menu.open { display: flex; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
